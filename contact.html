@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Noradvance</title>
+<meta name="description" content="Parlez-moi de votre projet : réponse sous 48 heures et demi-journée offerte sur votre site, sans engagement.">
+<link rel="canonical" href="https://noradvance.fr/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noradvance">
+<meta property="og:title" content="Contact · Noradvance">
+<meta property="og:description" content="Parlez-moi de votre projet : réponse sous 48 heures et demi-journée offerte sur votre site, sans engagement.">
+<meta property="og:url" content="https://noradvance.fr/contact.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="monogramme.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Noradvance, accueil"><img src="logo.svg" alt="Noradvance" width="216" height="46"></a>
+    <button class="nav-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="approche.html">Mon approche</a><a href="offre.html">Offre</a><a href="a-propos.html">À propos</a><a href="contact.html" aria-current="page">Contact</a></nav>
+  </div>
+</header>
+<main>
+<section class="band nuit hero centre">
+  <img class="sceau" src="sceau.svg" alt="" aria-hidden="true">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Tout commence par <span class="or">une rencontre.</span></h1>
+      <p>Parlez-moi de votre projet. Je vous réponds sous 48 heures pour convenir de notre <strong>demi-journée offerte sur votre site</strong>, sans engagement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <style>
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,64px);align-items:start}
+  .contact-info .card{margin-bottom:18px}
+  .contact-info a{color:var(--or);font-weight:600;overflow-wrap:anywhere}
+  form.formulaire{background:var(--blanc);border-radius:8px;padding:clamp(24px,4vw,40px);box-shadow:0 10px 28px rgba(19,41,75,.07);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .champ{display:flex;flex-direction:column;gap:6px}
+  .champ.large{grid-column:1/-1}
+  .champ label{font:600 13px/1.3 var(--sans);color:var(--nuit)}
+  .champ label span{color:var(--or)}
+  .champ input,.champ select,.champ textarea{font:400 16px/1.4 var(--sans);color:var(--encre);background:var(--creme);border:1px solid var(--ligne);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+  .champ textarea{min-height:150px;resize:vertical}
+  .accord{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+  .accord input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--nuit)}
+  .envoi{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+  .envoi .bouton{background:var(--nuit);color:#fff!important}
+  .envoi .bouton:hover{background:var(--nuit2)}
+  .envoi .bouton[disabled]{opacity:.6;cursor:wait}
+  .statut{font-size:14.5px;margin:0}
+  .statut.ok{color:#2F6B3A;font-weight:600}.statut.err{color:#A3342B;font-weight:600}
+  .piege{position:absolute;left:-9999px}
+  @media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){form.formulaire{grid-template-columns:1fr}}
+  </style>
+  <div class="wrap contact-grid">
+    <aside class="contact-info">
+      <p class="eyebrow">Échangeons</p>
+      <h2>Votre projet <span class="or surligne">mérite d’avancer</span></h2>
+      <p style="margin-top:20px">Une réorganisation, une intégration après un rachat, un entrepôt à repenser, un nouvel outil à déployer… Décrivez-moi votre situation en quelques lignes.</p>
+      <div class="card filet"><h3>Ce qui se passe ensuite</h3>
+        <ul class="losanges"><li>Je vous réponds <strong>sous 48 heures</strong></li><li>Nous fixons <strong>une demi-journée sur votre site</strong>, offerte</li><li>Vous recevez <strong>le diagnostic partagé sous 5 jours</strong></li></ul></div>
+      <p>Vous préférez écrire directement ?<br><a href="mailto:stephanie@noradvance.fr">stephanie@noradvance.fr</a></p>
+    </aside>
+
+    <form class="formulaire" id="formulaire" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+      <input type="hidden" name="subject" value="Nouveau message depuis noradvance.fr">
+      <input type="hidden" name="from_name" value="Site Noradvance">
+      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="champ"><label for="f-nom">Nom et prénom <span>*</span></label><input id="f-nom" name="name" autocomplete="name" required></div>
+      <div class="champ"><label for="f-ent">Entreprise <span>*</span></label><input id="f-ent" name="entreprise" autocomplete="organization" required></div>
+      <div class="champ"><label for="f-fct">Fonction</label><input id="f-fct" name="fonction" autocomplete="organization-title"></div>
+      <div class="champ"><label for="f-taille">Effectif</label>
+        <select id="f-taille" name="effectif"><option value="">Choisir</option><option>Moins de 10 salariés</option><option>10 à 49 salariés</option><option>50 à 249 salariés</option><option>250 salariés et plus</option></select></div>
+      <div class="champ"><label for="f-mail">E-mail <span>*</span></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+      <div class="champ large"><label for="f-besoin">Votre besoin</label>
+        <select id="f-besoin" name="besoin"><option value="">Choisir</option><option>Le diagnostic terrain</option><option>Une mission projet</option><option>Le bras droit à temps partagé</option><option>Je ne sais pas encore</option></select></div>
+      <div class="champ large"><label for="f-msg">Votre message <span>*</span></label><textarea id="f-msg" name="message" placeholder="Votre projet, son contexte, vos délais…" required></textarea></div>
+      <label class="accord"><input type="checkbox" name="consentement" value="oui" required> J’accepte que mes informations soient utilisées pour être recontacté(e) au sujet de ma demande. Elles ne seront jamais cédées à des tiers. <span style="color:var(--or)">*</span></label>
+      <div class="envoi"><button class="bouton" type="submit">Envoyer ma demande</button><p class="statut" id="statut" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+<script>
+{
+  const f = document.getElementById('formulaire'), st = document.getElementById('statut'), btn = f.querySelector('button');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    st.className = 'statut'; st.textContent = '';
+    if (!f.checkValidity()) { f.reportValidity(); st.className = 'statut err'; st.textContent = 'Merci de remplir les champs marqués d’une étoile.'; return; }
+    if (f.access_key.value.startsWith('VOTRE_')) { st.className = 'statut err'; st.textContent = 'Le formulaire n’est pas encore activé. Écrivez-moi à stephanie@noradvance.fr.'; return; }
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      const d = await r.json();
+      if (d.success) { f.reset(); st.className = 'statut ok'; st.textContent = 'Merci ! Votre message est bien envoyé. Je vous réponds sous 48 heures.'; }
+      else throw new Error(d.message || 'erreur');
+    } catch (err) {
+      st.className = 'statut err'; st.textContent = 'L’envoi n’a pas abouti. Réessayez ou écrivez-moi à stephanie@noradvance.fr.';
+    } finally { btn.disabled = false; btn.textContent = 'Envoyer ma demande'; }
+  });
+}
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <img src="logo-clair.svg" alt="Noradvance" width="178" height="38">
+    <p class="devise">Impulser le changement, construire l’Avenir.</p>
+    <p class="infos">Nantes et sa région</p>
+  </div>
+</footer>
+<script>
+{
+  const b = document.querySelector('.nav-btn'), n = document.getElementById('nav');
+  b.addEventListener('click', () => {
+    const o = n.classList.toggle('ouvert');
+    b.setAttribute('aria-expanded', o);
+    b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('ouvert'); b.setAttribute('aria-expanded', false); } });
+}
+</script>
+</body>
+</html>
