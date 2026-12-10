@@ -1,0 +1,128 @@
+/* NORADVANCE — feuille de style commune
+   VOICE   : élégant, posé, chaleureux ; beaucoup d'air.
+   IDEA    : le sceau Noradvance — papier crème, encre bleu nuit, dorure.
+   PICTURE : portrait en arche + sceau en filigrane dans les bandeaux nuit.
+   COLOUR  : bleu nuit 2767 C, crème, grège, or 872 C (charte graphique).
+   TYPE    : Cormorant Garamond (titres, italiques dorées) + Montserrat (texte). */
+:root{
+  color-scheme:light;
+  --nuit:#13294B;--nuit2:#0F2240;--creme:#F7F0E6;--grege:#EFE5D6;--blanc:#FFFFFF;
+  --or:#9C8152;--or-clair:#C9B68C;--or-fond:rgba(201,182,138,.35);
+  --encre:#1B2433;--texte:#4A505A;--ligne:#D9CBB0;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--creme);color:var(--texte);font:400 16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+strong{color:var(--nuit);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--nuit);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:clamp(21px,2vw,25px);line-height:1.2}
+p{margin:0 0 1em}
+em.or,.or{font-family:var(--serif);font-style:italic;color:var(--or)}
+.surligne{background:linear-gradient(transparent 55%,var(--or-fond) 55%);padding:0 .1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(56px,8vw,110px) 0}
+.band.grege{background:var(--grege)}
+.band.blanc{background:var(--blanc)}
+.band.nuit{background:var(--nuit);color:#D8DEE8}
+.band.nuit h1,.band.nuit h2,.band.nuit h3{color:#FFFFFF}
+.band.nuit .or,.band.nuit em.or{color:var(--or-clair)}
+.band.nuit strong{color:var(--or-clair)}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--or);margin:0 0 18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.band.nuit .eyebrow{color:var(--or-clair)}
+.center{text-align:center}.center .eyebrow{justify-content:center}
+.lead{font-size:17px;max-width:62ch}
+.center .lead{margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- En-tête ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(247,240,230,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ligne)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo img{height:46px;width:auto}
+.nav{display:flex;gap:clamp(14px,2.4vw,30px);font:500 13.5px/1 var(--sans);letter-spacing:.04em}
+.nav a{text-decoration:none;color:var(--encre);padding:10px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--or)}
+.nav a[aria-current=page]{color:var(--or);border-bottom-color:var(--or)}
+.nav-btn{display:none;background:none;border:1px solid var(--ligne);border-radius:6px;width:44px;height:44px;color:var(--nuit);cursor:pointer}
+@media (max-width:860px){
+  .nav-btn{display:grid;place-items:center}
+  .nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--creme);border-bottom:1px solid var(--ligne);padding:6px max(5vw,20px) 14px}
+  .nav.ouvert{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+}
+
+/* ---------- Bandeau d'ouverture ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .sceau{position:absolute;right:-110px;top:-60px;width:520px;opacity:.07;pointer-events:none}
+.hero .grid{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1 .or{display:block}
+.hero p{font-size:17px;max-width:54ch;margin-top:22px}
+.arche{position:relative;justify-self:center;width:min(100%,300px)}
+.arche img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 4px 4px}
+.arche::after{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid var(--or-clair);border-radius:999px 999px 4px 4px;z-index:-1}
+.arche{z-index:0}
+.hero.centre .grid{grid-template-columns:1fr;text-align:center}
+.hero.centre .eyebrow{justify-content:center}
+.hero.centre p{margin-inline:auto}
+@media (max-width:760px){.hero .grid{grid-template-columns:1fr}.arche{width:min(72%,260px)}}
+
+/* ---------- Composants ---------- */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:44px}
+.card{background:var(--blanc);border-radius:6px;padding:28px 26px;box-shadow:0 10px 28px rgba(19,41,75,.07)}
+.card.filet{border-top:2px solid var(--or-clair)}
+.card h3{margin-bottom:12px}
+.card p,.card li{font-size:14.5px;line-height:1.65}
+.card .num{font:italic 400 24px/1 var(--serif);color:var(--or);display:block;margin-bottom:14px}
+.card.nuit{background:var(--nuit);color:#D8DEE8}.card.nuit h3{color:#fff}.card.nuit strong{color:var(--or-clair)}
+.card.creme{background:var(--creme);box-shadow:none}
+.chute{font:italic 400 clamp(21px,2.4vw,27px)/1.35 var(--serif);color:var(--nuit);text-align:center;margin:44px auto 0;max-width:40ch}
+.chute .or{color:var(--or)}
+.citation{text-align:center}
+.citation::before{content:"";display:block;width:12px;height:12px;background:var(--or-clair);transform:rotate(45deg);margin:0 auto 28px}
+.citation p{font:italic 400 clamp(24px,3vw,34px)/1.35 var(--serif);color:#fff;max-width:34ch;margin:0 auto}
+.losanges{list-style:none;padding:0;margin:0 0 1em}
+.losanges li{position:relative;padding-left:24px;margin:0 0 10px}
+.losanges li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--or-clair);transform:rotate(45deg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,6vw,80px)}
+.split.egal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:760px){.split,.split.egal{grid-template-columns:1fr}}
+.colonnes3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin:36px 0}
+.colonnes3>div{border-top:1px solid var(--ligne);padding-top:20px}
+.colonnes3 h3{font-size:22px;margin-bottom:10px}
+.colonnes3 p{font-size:14.5px}
+
+/* Étapes en ligne (accueil, offre) */
+.etapes{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px;position:relative;counter-reset:e}
+.etapes::before{content:"";position:absolute;top:26px;left:10%;right:10%;height:1px;background:rgba(201,182,138,.5)}
+.etapes li{position:relative;text-align:center;counter-increment:e}
+.etapes li::before{content:counter(e);display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border:1px solid var(--or-clair);border-radius:50%;background:var(--nuit);font:400 22px/1 var(--serif);color:var(--or-clair)}
+.etapes h3{font-size:22px;margin-bottom:8px}
+.etapes p{font-size:13.5px;line-height:1.6;color:#C5CCD8;margin:0}
+@media (max-width:860px){.etapes{grid-template-columns:1fr;gap:26px}.etapes::before{display:none}.etapes li{display:grid;grid-template-columns:52px 1fr;column-gap:18px;text-align:left}.etapes li::before{grid-row:span 2;margin:0}}
+
+/* Appel à l'action commun */
+.cta{background:var(--nuit);color:#D8DEE8;border-radius:8px;text-align:center;padding:clamp(40px,6vw,64px) clamp(22px,5vw,60px);max-width:900px;margin:0 auto}
+.cta h2{color:#fff;margin-bottom:16px}
+.cta .offre{color:#D8DEE8;margin:0 auto 28px;max-width:52ch}
+.cta .offre strong{color:var(--or-clair)}
+.cta .contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;font:600 18px/1.3 var(--sans)}
+.cta .contacts a{color:var(--or-clair);text-decoration:none;white-space:nowrap}
+.cta .contacts a.tel{color:#fff}
+.cta .contacts a:hover{text-decoration:underline}
+.cta .signature{font:italic 400 19px/1.4 var(--serif);color:var(--or-clair);margin:26px 0 0}
+
+/* Pied de page */
+.site-foot{background:var(--nuit2);color:#C5CCD8;padding:30px 0}
+.site-foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.site-foot img{height:38px;width:auto}
+.site-foot .devise{font:italic 400 19px/1.3 var(--serif);color:var(--or-clair)}
+.site-foot .infos{font-size:13px}
+.site-foot .infos a{color:var(--or-clair)}
+@media (max-width:760px){.site-foot .wrap{flex-direction:column;text-align:center}}
