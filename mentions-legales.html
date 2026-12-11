@@ -87,7 +87,7 @@
   <div class="wrap">
     <img src="logo-clair.svg" alt="Noradvance" width="178" height="38">
     <p class="devise">Impulser le changement, construire l’Avenir.</p>
-    <p class="infos">Nantes · Loire-Atlantique · <a href="https://www.linkedin.com/in/st%C3%A9phanie-arbid/" rel="noopener">LinkedIn</a><br><a href="pmo-externalise-nantes.html">PMO externalisé Nantes</a> · <a href="projets-transverses.html">Guide des projets transverses</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="infos">Nantes · Loire-Atlantique · <a href="https://www.linkedin.com/in/st%C3%A9phanie-arbid/" rel="noopener">LinkedIn</a><br><a href="pmo-externalise-nantes.html">Domaines d’intervention</a> · <a href="projets-transverses.html">Guide des projets transverses</a> · <a href="mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
 <script>
@@ -99,6 +99,35 @@
     b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
   });
   n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('ouvert'); b.setAttribute('aria-expanded', false); } });
+}
+{
+  /* Parcours en onglets */
+  document.querySelectorAll('.parcours').forEach(pc => {
+    const tabs = [...pc.querySelectorAll('[role=tab]')], pans = [...pc.querySelectorAll('[role=tabpanel]')];
+    const go = (k, focus) => { tabs.forEach((t, i) => { const on = i === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; pans[i].hidden = !on; }); if (focus) tabs[k].focus(); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => go(i)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go((i + 1) % tabs.length, true); if (e.key === 'ArrowLeft') go((i - 1 + tabs.length) % tabs.length, true); }); });
+    pc.querySelectorAll('.suivant').forEach(s => s.addEventListener('click', () => { go(+s.dataset.k - 1); pc.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
+    go(0);
+  });
+  /* Apparitions douces et chiffres animés */
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !calme) {
+    document.documentElement.classList.add('js-rv');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -6% 0px'});
+    document.querySelectorAll('main .band:not(.hero) .wrap > *, main .cards > *, main .etapes > li, main .formules-c > *, main .av-ap > *').forEach(el => {
+      el.classList.add('rv');
+      const i = [...el.parentNode.children].indexOf(el);
+      if (el.parentNode.matches('.cards, .etapes, .formules-c, .av-ap')) el.style.transitionDelay = (i % 6) * 90 + 'ms';
+      io.observe(el);
+    });
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const el = e.target, fin = +el.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    }), {threshold: .6});
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  }
 }
 </script>
 </body>

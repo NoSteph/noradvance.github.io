@@ -76,6 +76,7 @@
 <h3 class="groupe">Améliorer la performance</h3><div class="cards"><div class="card filet"><h3>Pilotage de la performance</h3><p>Indicateurs simples, tableaux de bord et rituels de suivi pour décider sur des faits.</p></div><div class="card filet"><h3>Amélioration continue</h3><p>Réduire erreurs, délais et coûts avec les équipes, pas contre elles.</p></div><div class="card filet"><h3>Optimisation logistique</h3><p>Réorganisation d’entrepôt, méthode 5S, flux et implantation.</p></div></div>
 <h3 class="groupe">Embarquer les équipes</h3><div class="cards"><div class="card filet"><h3>Conduite du changement</h3><p>Expliquer, associer, accompagner : un changement compris est un changement qui dure.</p></div><div class="card filet"><h3>Management d’équipe</h3><p>Aider les managers à fédérer, déléguer et faire progresser leurs équipes.</p></div><div class="card filet"><h3>Onboarding et intégration des collaborateurs</h3><p>Un parcours d’intégration solide pour fidéliser et rendre autonome plus vite.</p></div><div class="card filet"><h3>Formation des équipes</h3><p>Transmettre les méthodes et les outils pour que les résultats tiennent dans la durée.</p></div></div>
 <h3 class="groupe">Financer vos projets</h3><div class="cards"><div class="card filet"><h3>Recherche de subventions</h3><p>Identifier les aides adaptées à votre projet et monter les dossiers.</p></div><div class="card filet"><h3>Financements publics</h3><p>Région Pays de la Loire, Bpifrance, fonds européens : mobiliser les bons dispositifs.</p></div></div>
+    <p style="margin-top:44px;text-align:center"><a class="bouton" href="offre.html#formules">Découvrir mes 3 formules →</a></p>
   </div>
 </section>
 
@@ -116,7 +117,7 @@
   <div class="wrap">
     <img src="logo-clair.svg" alt="Noradvance" width="178" height="38">
     <p class="devise">Impulser le changement, construire l’Avenir.</p>
-    <p class="infos">Nantes · Loire-Atlantique · <a href="https://www.linkedin.com/in/st%C3%A9phanie-arbid/" rel="noopener">LinkedIn</a><br><a href="pmo-externalise-nantes.html">PMO externalisé Nantes</a> · <a href="projets-transverses.html">Guide des projets transverses</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="infos">Nantes · Loire-Atlantique · <a href="https://www.linkedin.com/in/st%C3%A9phanie-arbid/" rel="noopener">LinkedIn</a><br><a href="pmo-externalise-nantes.html">Domaines d’intervention</a> · <a href="projets-transverses.html">Guide des projets transverses</a> · <a href="mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
 <script>
@@ -128,6 +129,35 @@
     b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
   });
   n.addEventListener('click', e => { if (e.target.closest('a')) { n.classList.remove('ouvert'); b.setAttribute('aria-expanded', false); } });
+}
+{
+  /* Parcours en onglets */
+  document.querySelectorAll('.parcours').forEach(pc => {
+    const tabs = [...pc.querySelectorAll('[role=tab]')], pans = [...pc.querySelectorAll('[role=tabpanel]')];
+    const go = (k, focus) => { tabs.forEach((t, i) => { const on = i === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; pans[i].hidden = !on; }); if (focus) tabs[k].focus(); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => go(i)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go((i + 1) % tabs.length, true); if (e.key === 'ArrowLeft') go((i - 1 + tabs.length) % tabs.length, true); }); });
+    pc.querySelectorAll('.suivant').forEach(s => s.addEventListener('click', () => { go(+s.dataset.k - 1); pc.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
+    go(0);
+  });
+  /* Apparitions douces et chiffres animés */
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !calme) {
+    document.documentElement.classList.add('js-rv');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -6% 0px'});
+    document.querySelectorAll('main .band:not(.hero) .wrap > *, main .cards > *, main .etapes > li, main .formules-c > *, main .av-ap > *').forEach(el => {
+      el.classList.add('rv');
+      const i = [...el.parentNode.children].indexOf(el);
+      if (el.parentNode.matches('.cards, .etapes, .formules-c, .av-ap')) el.style.transitionDelay = (i % 6) * 90 + 'ms';
+      io.observe(el);
+    });
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const el = e.target, fin = +el.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    }), {threshold: .6});
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  }
 }
 </script>
 </body>
